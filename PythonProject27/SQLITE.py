@@ -146,9 +146,9 @@ class Curso:
 
 
 class Curso:
-    def __init__(self, nombre, id_docente):
+    def __init__(self, nombre, id_curso):
         self.nombre = nombre
-        self.id_docente = id_docente
+        self.id_curso = id_curso
 
     @staticmethod
     def _conn():
@@ -169,7 +169,7 @@ class Curso:
         with self._conn() as conn:
             conn.execute(
                 "INSERT INTO curso (nombre, id:docente) VALUES (?, ?)",
-                (self.nombre, self.id_docente)
+                (self.nombre, self.id_curso)
             )
         print(f"Curso '{self.nombre}' guardado con éxito.")
 
